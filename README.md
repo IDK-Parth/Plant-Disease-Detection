@@ -1,8 +1,8 @@
-# 🌿 LeafLens — AI-Based Plant Disease Detection System
+# 🌿 CropVision AI — AI-Based Plant Disease Detection System
 
 ## 📌 Overview
 
-LeafLens is a deep learning-powered web application designed to detect plant diseases from leaf images. The system leverages a Convolutional Neural Network (CNN) trained on the PlantVillage dataset to classify plant diseases across multiple crop types.
+CropVision AI is a deep learning-powered web application designed to detect plant diseases from leaf images. The system leverages a Convolutional Neural Network (CNN) trained on the PlantVillage dataset to classify plant diseases across multiple crop types.
 
 ---
 
@@ -58,7 +58,7 @@ G --> H[Predicted Disease Class]
 H --> I[Fetch Disease Info from CSV]
 I --> J[Display Result to User]
 ```
-![Model evaluations](Model\model.JPG)
+![Model evaluations](Model/model.JPGmodel.JPG)
 
 
 
