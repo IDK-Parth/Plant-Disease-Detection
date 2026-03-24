@@ -58,7 +58,7 @@ G --> H[Predicted Disease Class]
 H --> I[Fetch Disease Info from CSV]
 I --> J[Display Result to User]
 ```
-![Model evaluations](Model\model.JPG)
+![Model evaluations](Model/model.JPG)
 
 
 
