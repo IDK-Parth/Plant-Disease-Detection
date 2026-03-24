@@ -1,198 +1,192 @@
 <!doctype html>
 <html lang="en">
-
 <head>
-    <!-- Required meta tags -->
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <title>{% block pagetitle %}LeafLens{% endblock %}</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/ionicons/2.0.1/css/ionicons.min.css">
-    
-    <link rel = "stylesheet" href = "https://cdnjs.cloudflare.com/ajax/libs/bttn.css/0.2.4/bttn.css">
+    :root {
+      --mint:       #e8f5ee;
+      --mint-mid:   #f0f7ff;
+      --mint-soft:  #ede8f5;
+      --green:      #3a8c52;
+      --green-dark: #1a2e1e;
+      --card:       #ffffff;
+      --text:       #1a2e1e;
+      --muted:      #6b7c6e;
+      --border:     #d8eadc;
+      --r-card:     28px;
+      --r-pill:     40px;
+      --shadow:     0 2px 16px rgba(26,46,30,0.07);
+    }
 
-    <title> {% block pagetitle %}
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: linear-gradient(135deg, var(--mint) 0%, var(--mint-mid) 50%, var(--mint-soft) 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+      color: var(--text);
+    }
 
-        {% endblock pagetitle %}</title>
-    <style>
-        .bg {
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: radial-gradient(circle, #b8d4be 1px, transparent 1px);
+      background-size: 22px 22px;
+      opacity: 0.35;
+      pointer-events: none;
+      z-index: 0;
+    }
 
-            background-image: url("images/background.jpeg");
+    .page-wrap {
+      position: relative; z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 24px 60px;
+    }
 
-            height: 100%;
+    /* Navbar */
+    .navbar {
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--card);
+      border-radius: var(--r-pill);
+      padding: 10px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+      gap: 12px;
+    }
+    .nav-logo { font-size: 15px; font-weight: 600; color: var(--green-dark); letter-spacing: -0.3px; white-space: nowrap; }
+    .nav-logo span { color: var(--green); }
+    .nav-links { display: flex; gap: 4px; flex-wrap: wrap; }
+    .nav-link {
+      font-size: 13px; font-weight: 500; color: var(--muted);
+      padding: 6px 14px; border-radius: var(--r-pill);
+      text-decoration: none;
+      transition: background .15s, color .15s;
+    }
+    .nav-link:hover { background: #f0f5f1; color: var(--green-dark); }
+    .nav-link.active { background: var(--green-dark); color: #fff; }
+    .nav-cta {
+      font-size: 13px; font-weight: 600; color: #fff;
+      padding: 7px 18px; border-radius: var(--r-pill);
+      background: var(--green-dark);
+      text-decoration: none; white-space: nowrap;
+      transition: opacity .15s;
+    }
+    .nav-cta:hover { opacity: 0.85; color: #fff; }
 
-            /* Center and scale the image nicely */
-            background-position: center;
-            background-repeat: no-repeat;
-            background-size: cover;
-        }
+    /* Cards */
+    .card { background: var(--card); border-radius: var(--r-card); padding: 24px; box-shadow: var(--shadow); }
 
-        .file-upload input[type='file'] {
-            display: none;
-        }
+    /* Badges */
+    .badge { display: inline-flex; align-items: center; font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 20px; }
+    .badge-green { background: #e1f4e8; color: #2e7d46; }
+    .badge-red   { background: #fde8e8; color: #b83232; }
+    .badge-amber { background: #fef3d7; color: #9a6b00; }
+    .badge-blue  { background: #e5eeff; color: #2c52b8; }
 
-        body {
-            background-color: #4ECC5A;
-            /* background: -webkit-linear-gradient(to right, #66a776, #043610);
-            background: linear-gradient(to right, #5d9c6a, #059b0d); */
-            height: 100vh;
-        }
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 600;
+      padding: 9px 20px; border-radius: var(--r-pill); border: none;
+      cursor: pointer; text-decoration: none;
+      transition: opacity .15s, transform .1s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-dark    { background: var(--green-dark); color: #fff; }
+    .btn-dark:hover { opacity: 0.88; color: #fff; }
+    .btn-outline { background: #fff; color: var(--green-dark); border: 1.5px solid var(--green-dark); }
+    .btn-outline:hover { background: #f5faf6; color: var(--green-dark); }
+    .btn-green   { background: var(--green); color: #fff; }
+    .btn-green:hover { opacity: 0.88; color: #fff; }
+    .btn-full    { width: 100%; }
 
-        .rounded-lg {
-            border-radius: 1rem;
-        }
+    /* Segmented bar */
+    .seg-bar { display: flex; gap: 3px; }
+    .seg { height: 7px; border-radius: 4px; flex: 1; background: #e8ede8; }
+    .seg.green { background: #3a8c52; }
+    .seg.amber { background: #e6a817; }
+    .seg.red   { background: #e05252; }
 
-        .custom-file-label.rounded-pill {
-            border-radius: 50rem;
-        }
+    /* Grids */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 
-        .custom-file-label.rounded-pill::after {
-            border-radius: 0 50rem 50rem 0;
-        }
+    /* Utilities */
+    .flex-between { display: flex; align-items: center; justify-content: space-between; }
+    .flex-center  { display: flex; align-items: center; justify-content: center; }
+    .label-sm     { font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    .big-num      { font-size: 32px; font-weight: 600; color: var(--green-dark); line-height: 1; }
+    .mb-8  { margin-bottom: 8px; }
+    .mb-16 { margin-bottom: 16px; }
+    .mb-24 { margin-bottom: 24px; }
 
-        label {
-            background-color: rgb(2, 46, 15);
-            color: white;
-            padding: 0.5rem;
-            font-family: sans-serif;
-            border-radius: 0.3rem;
-            cursor: pointer;
-            margin-top: 1rem;
-        }
+    /* Footer */
+    .site-footer {
+      background: var(--green-dark);
+      border-radius: var(--r-card);
+      padding: 28px 32px;
+      margin-top: 48px;
+      display: flex; flex-wrap: wrap; gap: 16px;
+      align-items: center; justify-content: space-between;
+    }
+    .footer-logo { font-size: 15px; font-weight: 600; color: #fff; }
+    .footer-logo span { color: #7ec893; }
+    .footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
+    .footer-links a { font-size: 13px; color: #9fbfa6; text-decoration: none; transition: color .15s; }
+    .footer-links a:hover { color: #fff; }
+    .footer-social { display: flex; gap: 10px; }
+    .footer-social a {
+      width: 34px; height: 34px; background: rgba(255,255,255,0.1);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      text-decoration: none; font-size: 15px; transition: background .15s;
+    }
+    .footer-social a:hover { background: rgba(255,255,255,0.2); }
+    .footer-copy { font-size: 12px; color: #6b8f73; width: 100%; text-align: center; }
 
-        #file-chosen {
-            margin-left: 0.3rem;
-            font-family: sans-serif;
-        }
-
-        .footer-basic {
-            padding: 40px 0;
-            background-color: #042908;
-            color: #f1f3f5;
-        }
-
-        .footer-basic ul {
-            padding: 0;
-            list-style: none;
-            text-align: center;
-            font-size: 18px;
-            line-height: 1.6;
-            margin-bottom: 0;
-        }
-
-        .footer-basic li {
-            padding: 0 10px;
-        }
-
-        .footer-basic ul a {
-            color: inherit;
-            text-decoration: none;
-            opacity: 0.8;
-        }
-
-        .footer-basic ul a:hover {
-            opacity: 1;
-        }
-
-        .footer-basic .social {
-            text-align: center;
-            padding-bottom: 25px;
-        }
-
-        .footer-basic .social>a {
-            font-size: 24px;
-            width: 40px;
-            height: 40px;
-            line-height: 40px;
-            display: inline-block;
-            text-align: center;
-            border-radius: 50%;
-            border: 1px solid #ccc;
-            margin: 0 8px;
-            color: inherit;
-            opacity: 0.75;
-        }
-
-        .footer-basic .social>a:hover {
-            opacity: 0.9;
-        }
-
-        .footer-basic .copyright {
-            margin-top: 15px;
-            text-align: center;
-            font-size: 13px;
-            color: #aaa;
-            margin-bottom: 0;
-        }
-    </style>
+    @media (max-width: 768px) {
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .navbar { border-radius: 20px; }
+    }
+  </style>
 </head>
-
 <body>
-    <nav class="navbar navbar-expand-lg navbar-dark " style="background-color:#05380b;">
-        <!-- <a class="navbar-brand" href="#">Navbar</a>
-        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNavDropdown" aria-controls="navbarNavDropdown" aria-expanded="false" aria-label="Toggle navigation">
-          <span class="navbar-toggler-icon"></span>
-        </button> -->
-        <div class="collapse navbar-collapse" id="navbarNavDropdown">
-            <ul class="navbar-nav">
-                <li class="navbar-brand active">
-                    <a class="nav-link" href="/" style="color: white;">Home</a>
-                </li>
-                <li class="navbar-brand active">
-                    <a class="nav-link" href="/index" style="color: white;">AI Engine</a>
-                </li>
-                <li class="navbar-brand">
-                    <a class="nav-link" href="/market" style="color: white;">Supplements</a>
-                </li>
-                <li class="navbar-brand">
-                    <a class="nav-link" href="/contact" style="color: white;">Contact-Us</a>
-                </li>
-            </ul>
-        </div>
-    </nav>
-    {% block body %}
+<div class="page-wrap">
 
-    {% endblock body %}
-    <div class="footer-basic">
-        <footer>
-            <center>
-            <div style="padding: 5;">
-                <a target="_blank" href='mailto:krsikx@gmail.com'><img src="https://image.flaticon.com/icons/png/512/281/281769.png" height="40" width="40"></a>&nbsp
-                <a target="_blank" href="https://www.instagram.com/krsikx_india/"><img src="https://image.flaticon.com/icons/png/512/174/174855.png" height="40" width="40"></a>&nbsp
-                <a target="_blank"href="https://www.linkedin.com/company/krsikx-india-llp/"><img src="https://image.flaticon.com/icons/png/512/174/174857.png" height="40" width="40"></a>&nbsp
-            </div>
-            </center>
-            <br>
-            <ul class="list-inline">
-                <li class="list-inline-item"><a href="/">Home</a></li>
-                <li class="list-inline-item"><a target="_blank" href="https://www.krsikx.com/">Services</a></li>
-                <li class="list-inline-item"><a target="_blank" href="https://www.krsikx.com/copy-of-solutions">About</a></li>
-                <li class="list-inline-item laptop"><a href="/index">AI Engine</a></li>
-            </ul>
-            <p class="copyright">Created by Manthan Bhikadiya & Krishna Baldaniya</p>
-        </footer>
+  <nav class="navbar">
+    <div class="nav-logo">🌿 <span>Leaf</span>Lens</div>
+    <div class="nav-links">
+      <a href="/"        class="nav-link">Home</a>
+      <a href="/index"   class="nav-link">AI Engine</a>
+      <a href="/market"  class="nav-link">Supplements</a>
+      <a href="/contact" class="nav-link">Contact</a>
     </div>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/4.1.3/js/bootstrap.bundle.min.js"></script>
-</body>
-<!-- <script>
-    if (window.matchMedia("(max-width: 767px)").matches)
-    {
-        // The viewport is less than 768 pixels wide
-        document.write("This is a mobile device.");
-        window.location.replace('/mobile-device');
+    <a href="/index" class="nav-cta">+ New Scan</a>
+  </nav>
 
-    } else {
-        
-        // The viewport is at least 768 pixels wide
-        document.write("This is a tablet or desktop.");
-    }
-</script> -->
-<!-- <script>
-    if(screen.width <= 700){
-        document.location = 'manthan2.html';
-    }
-</script> -->
+  {% block body %}{% endblock %}
+
+</div>
+
+<div style="position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:0 24px 40px;">
+  <footer class="site-footer">
+    <div class="footer-logo">🌿 <span>Leaf</span>Lens</div>
+    <div class="footer-links">
+      <a href="/">Home</a>
+      <a href="/index">AI Engine</a>
+      <a href="/market">Supplements</a>
+      <a href="/contact">Contact</a>
+    </div>
+    <div class="footer-social">
+      <a href="https://www.linkedin.com/in/parth-gadekar/" target="_blank">💼</a>
+    </div>
+    <div class="footer-copy">Created by Manthan Bhikadiya &amp; Krishna Baldaniya</div>
+  </footer>
+</div>
+</body>
 </html>

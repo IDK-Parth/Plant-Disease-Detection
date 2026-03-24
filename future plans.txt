@@ -1,0 +1,12 @@
+🚀 Future Improvements
+Add confidence score visualization
+Implement transfer learning (ResNet/MobileNet)
+Add scan history with database integration
+Improve model accuracy with data augmentation
+Deploy model via API (FastAPI + React)
+
+⚠️ Limitations
+No input validation for non-image files
+No confidence score displayed
+Model file not included in repository
+Static storage for uploaded images
